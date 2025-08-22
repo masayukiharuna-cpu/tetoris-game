@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>テトリス ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=DotGothic16&family=Share+Tech+Mono&family=Bangers&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg-shapes" aria-hidden="true">
+      <span class="shape s1"></span>
+      <span class="shape s2"></span>
+      <span class="shape s3"></span>
+      <span class="shape s4"></span>
+      <span class="shape s5"></span>
+      <span class="shape s6"></span>
+    </div>
+    <div id="startScreen" class="start-screen">
+      <div class="start-card">
+        <h2 class="game-logo">キュート・テトリス</h2>
+        <div class="start-actions">
+          <button id="startGameBtn" class="btn btn-primary btn-lg">💖 スタート</button>
+          <button id="openRulesBtn" class="btn btn-secondary">📖 ルールを見る</button>
+        </div>
+      </div>
+    </div>
+    <div id="rulesModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <div class="modal-card">
+        <h3 id="rulesTitle">あそびかた</h3>
+        <ul class="rules-list">
+          <li>← →: 移動 / ↑ or X: 回転 / Z or A: 逆回転</li>
+          <li>↓: ソフトドロップ / Space: ハードドロップ</li>
+          <li>P: 一時停止 / R: リスタート</li>
+          <li>1/2/3: アイテム（ゲージ満タン時、ルーレット後に自動発動）</li>
+          <li>クッキーブロック: 2回消さないと壊れない（ときどき出現）</li>
+        </ul>
+        <button id="closeRulesBtn" class="btn">とじる</button>
+      </div>
+    </div>
+    <div class="app">
+      <header class="header">
+        <h1 class="title">キュート・テトリス 💖</h1>
+        <div class="audio-toggles">
+          <label class="toggle"><input id="bgmToggle" type="checkbox" checked /><span>♪ BGM</span></label>
+          <label class="toggle"><input id="seToggle" type="checkbox" checked /><span>🔊 SE</span></label>
+        </div>
+      </header>
+      <main class="main">
+        <section class="panel score-panel">
+          <div class="stat"><span>スコア ✨</span><strong id="score">0</strong></div>
+          <div class="stat"><span>レベル 🌈</span><strong id="level">1</strong></div>
+          <div class="stat"><span>ライン 🍬</span><strong id="lines">0</strong></div>
+          <div class="next">
+            <span>つぎのミノ 💞</span>
+            <canvas id="next" width="120" height="120"></canvas>
+          </div>
+          <div id="heartGaugeBox" class="gauge">
+            <div class="gauge-label">ハートゲージ 💗</div>
+            <div class="gauge-bar" aria-label="ハートゲージ"><div id="heartFill" class="gauge-fill" style="width: 0%"></div></div>
+            <div class="gauge-hint">4ラインで満タン！</div>
+          </div>
+          <div class="items">
+            <button id="itemLucky1" class="btn item" disabled>💝 下1行クリア [1]</button>
+            <button id="itemLucky2" class="btn item" disabled>🌟 端の列クリア [2]</button>
+            <button id="itemUnlucky1" class="btn item btn-secondary" disabled>😈 ランダム追加 [3]</button>
+          </div>
+          <div class="item-status">
+            <div id="itemBanner" class="item-banner hidden" aria-live="polite">ハートを溜めよう！</div>
+            <div id="itemHint" class="item-hint">ラインを消してゲージを満タンにするとアイテムを使えるよ！</div>
+          </div>
+          <div class="buttons">
+            <button id="startPauseBtn" class="btn">⏯ スタート/ポーズ (P)</button>
+            <button id="restartBtn" class="btn btn-secondary">🔁 リスタート (R)</button>
+          </div>
+        </section>
+
+        <section class="board-wrap">
+          <canvas id="board" width="300" height="600" role="img" aria-label="テトリス盤面"></canvas>
+          <div id="overlay" class="overlay hidden"></div>
+          <div id="clearOverlay" class="overlay hidden">クリアおめでとう！センスドリンクGET 🎁</div>
+        </section>
+      </main>
+
+      <section class="controls">
+        <div class="controls-row">
+          <button id="leftBtn" class="control-btn">←</button>
+          <button id="rotateBtn" class="control-btn">⟳</button>
+          <button id="rightBtn" class="control-btn">→</button>
+        </div>
+        <div class="controls-row">
+          <button id="downBtn" class="control-btn">↓</button>
+          <button id="dropBtn" class="control-btn">↧</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p class="help">
+          操作: ← → 移動 / ↑ 回転 / ↓ ソフトドロップ / Space ハードドロップ / P 一時停止 / R リスタート
+        </p>
+      </footer>
+    </div>
+
+    <script defer src="./main.js"></script>
+  </body>
+  </html>
+
+
